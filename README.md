@@ -1,446 +1,286 @@
-# SkillForge
+# SkillForge – Career Readiness & Interview Preparation Platform
 
-A Django-based Career Readiness and Job Preparation Platform designed to help users manage their skills, projects, resumes, job requirements, interview preparation, career roadmaps, and overall career readiness in one place.
+SkillForge is a full-stack career preparation application that helps users organize their skills and projects, manage a resume, analyze job descriptions, plan preparation goals, and practice interview questions. The application uses a **React frontend** with a **Django REST Framework API** and a Django backend.
 
-## 🚀 Features
+<p align="center">
+  <strong>React · Django · Django REST Framework · SQLite / MySQL</strong>
+</p>
 
-- User registration and authentication
-- User profile and target role management
-- Career readiness dashboard
-- Skill management and proficiency tracking
-- Project management
-- Resume upload and management
-- Resume skill and project detection
-- Job description management
-- Job requirement analysis
-- Skill and job matching
-- Career preparation roadmap
-- Role-specific interview preparation
-- Skill-based interview questions
-- Project-based interview questions
-- Interview practice sessions
-- Interview confidence tracking
-- Interview progress tracking
-- Career readiness tracking
-- Responsive web interface
-- Django ORM and database relationships
-- Database migrations
-- Git & GitHub version control
+## Overview
 
-## 🛠️ Technologies Used
+SkillForge brings several career-preparation activities together in one application:
 
-- Python
-- Django
-- HTML5
-- CSS3
-- Bootstrap
-- JavaScript
-- MySQL / SQLite
-- Django ORM
-- Git & GitHub
+- Create an account and select a target career role.
+- Record technical skills and proficiency levels.
+- Add, edit, and manage personal projects.
+- Upload a resume and view information extracted from its contents.
+- Add job descriptions and review the skills identified as job requirements.
+- Compare job requirements with the skills recorded in a profile.
+- Generate and track preparation goals through a career roadmap.
+- Browse role-, skill-, and project-related interview questions.
+- Record interview practice and confidence information.
+- Review career preparation information on the dashboard.
 
-## 📂 Project Structure
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, React Router, Vite, JavaScript, CSS |
+| Backend | Python, Django 6.1.1 |
+| API | Django REST Framework |
+| Database | SQLite by default; MySQL supported through environment variables |
+| Resume processing | pdfplumber, pypdfium2, python-docx |
+| Development tools | Git, GitHub, npm |
+
+## Application Modules
+
+| Module | Main functionality |
+|---|---|
+| Accounts | Registration, login, profile and target role |
+| Dashboard | Summary of career preparation information |
+| Skills | Skill catalog, personal skills and proficiency tracking |
+| Projects | Create, view, update and delete projects |
+| Resume | Resume upload and extracted resume information |
+| Job Analysis | Save job descriptions, identify requirements and view skill matching |
+| Roadmap | Generate and track preparation goals associated with job analysis |
+| Interview Preparation | Role-, skill- and project-based questions, practice and progress |
+| Readiness | Save and review career-readiness snapshots |
+
+## Project Structure
 
 ```text
 SkillForge/
-│
-├── accounts/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── skills/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── projects/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── resume/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── jobs/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── roadmap/
-│   ├── management/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── interviews/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── readiness/
-│   ├── migrations/
-│   ├── templates/
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-│
-├── api/
-│
-├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-├── templates/
-│   └── base.html
-│
+├── accounts/          # User profile and target-role models
+├── api/               # Django REST API, serializers, views and React app serving
+├── config/            # Django project settings and URL configuration
+├── interviews/        # Interview questions and practice sessions
+├── jobs/              # Job analysis and job-skill models
+├── projects/          # User project management
+├── readiness/         # Career-readiness snapshots
+├── roadmap/           # Career preparation goals
+├── resume/            # Resume upload and extracted information
+├── skills/            # Skills and proficiency models
+├── frontend/          # React + Vite application
+│   ├── src/            # React components, pages, API client and styles
+│   └── dist/           # Production build served by Django
 ├── manage.py
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation
+## Getting Started (Windows)
 
-### 1. Clone the Repository
+### Prerequisites
 
-```bash
+Install the following before setting up the project:
+
+- Python compatible with the installed Django version
+- Node.js and npm
+- Git (to clone the repository)
+
+### 1. Clone the repository
+
+```powershell
 git clone https://github.com/Priyu-code14/SkillForge.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
 cd SkillForge
 ```
 
-### 3. Create a Virtual Environment
+### 2. Create and activate a virtual environment
 
-```bash
+```powershell
 py -m venv venv
+.\venv\Scripts\Activate.ps1
 ```
 
-### 4. Activate the Virtual Environment
+If PowerShell blocks script activation, use Command Prompt and run:
 
-For Windows PowerShell:
-
-```bash
-venv\Scripts\Activate.ps1
+```bat
+venv\Scripts\activate.bat
 ```
 
-### 5. Install Required Packages
+### 3. Install Python dependencies
 
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+### 4. Configure the database (optional)
 
-Create a `.env` file in the project root.
+By default, the project uses SQLite and creates `db.sqlite3` in the project root. No database configuration is required for a basic local run.
 
-Example:
+To use MySQL instead, create a database and add a `.env` file in the project root with your own values:
 
 ```env
-SECRET_KEY=your-secret-key
+SECRET_KEY=replace-with-a-local-secret-key
 DEBUG=True
+DB_NAME=your_database_name
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_HOST=localhost
+DB_PORT=3306
 ```
 
-Keep the `.env` file private and do not commit it to GitHub.
+The application reads these values from the environment. `DB_NAME` activates the MySQL configuration; when it is not set, SQLite is used. Do not commit `.env` or share database credentials or secret keys.
 
-### 7. Apply Database Migrations
+### 5. Apply migrations
 
-```bash
-py manage.py migrate
+```powershell
+python manage.py migrate
 ```
 
-### 8. Create an Admin Account
+### 6. Create an administrator account (optional)
 
-```bash
-py manage.py createsuperuser
+```powershell
+python manage.py createsuperuser
 ```
 
-### 9. Run the Development Server
+### 7. Install frontend dependencies and build React
 
-```bash
-py manage.py runserver
+Open a second terminal in the project root, then run:
+
+```powershell
+cd frontend
+npm install
+npm run build
+cd ..
 ```
 
-Open the application at:
+The production frontend is generated in `frontend/dist/`. Django serves this build under `/app/`.
 
-```text
-http://127.0.0.1:8000/
+### 8. Start the Django server
+
+From the project root:
+
+```powershell
+python manage.py runserver
 ```
 
-## 🧪 Project Verification
+Open the application:
+
+- React application: http://127.0.0.1:8000/app/
+- Django admin: http://127.0.0.1:8000/admin/
+- API base path: http://127.0.0.1:8000/api/
+
+## Frontend Development (Vite)
+
+To work on the React interface with Vite's development server and hot reload:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173/. The Vite development server proxies `/api` and `/media` requests to Django at `http://127.0.0.1:8000`, so start Django in another terminal as well.
+
+After frontend changes, create a new production build:
+
+```powershell
+npm run build
+```
+
+## REST API
+
+The API is mounted under `/api/`. Session authentication is configured in Django REST Framework; most API views require an authenticated user. Registration, login, and CSRF initialization are available without an existing login.
+
+| Area | Endpoint | Methods |
+|---|---|---|
+| CSRF | `/api/auth/csrf/` | GET |
+| Registration | `/api/auth/register/` | POST |
+| Login / logout | `/api/auth/login/`, `/api/auth/logout/` | POST |
+| Current user | `/api/auth/me/` | GET, PATCH |
+| Roles | `/api/roles/` | GET |
+| Dashboard | `/api/dashboard/` | GET |
+| Skill catalog | `/api/skills/catalog/` | GET |
+| User skills | `/api/skills/`, `/api/skills/<id>/` | GET, POST, DELETE |
+| Projects | `/api/projects/`, `/api/projects/<id>/` | GET, POST, PUT, DELETE |
+| Job analyses | `/api/jobs/`, `/api/jobs/<id>/` | GET, POST, DELETE |
+| Re-analyze a job | `/api/jobs/<id>/reanalyze/` | POST |
+| Job-skill match | `/api/jobs/<id>/match/` | GET |
+| Readiness snapshot | `/api/jobs/<id>/readiness/` | GET, POST |
+| Roadmap | `/api/jobs/<id>/roadmap/` | GET, POST |
+| Update a goal | `/api/goals/<id>/` | PATCH |
+| Interview questions | `/api/interviews/`, `/api/interviews/skills/`, `/api/interviews/projects/` | GET |
+| Interview progress | `/api/interviews/progress/` | GET |
+| Record practice | `/api/interviews/<id>/practice/` | POST |
+| Resume | `/api/resume/` | GET, POST |
+
+The API uses session authentication and CSRF protection. User-specific records are accessed through authenticated API views.
+
+## Useful Development Commands
 
 Run Django's system check:
 
-```bash
-py manage.py check
+```powershell
+python manage.py check
 ```
 
-Check applied migrations:
+Run the API test suite:
 
-```bash
-py manage.py showmigrations
+```powershell
+python manage.py test api
 ```
 
-Check for model changes:
+View migration status:
 
-```bash
-py manage.py makemigrations --check
+```powershell
+python manage.py showmigrations
 ```
 
-## 🎯 Project Objective
+Check for model changes that have not been captured in migrations:
 
-The objective of SkillForge is to provide a centralized platform for career preparation by helping users evaluate their current skills, manage projects, analyze job requirements, prepare for interviews, build personalized preparation roadmaps, and track overall career readiness.
+```powershell
+python manage.py makemigrations --check
+```
 
-## 🖥️ Application Screenshots
+## Screenshots
 
-### Dashboard
+The repository includes the following application screenshots:
 
-![SkillForge Dashboard](1.png)
+| Login | Registration |
+|---|---|
+| ![Login](1.png) | ![Registration](2.png) |
 
-### Skills Management
+| Dashboard | Skills |
+|---|---|
+| ![Dashboard](3.png) | ![Skills](4.png) |
 
-![Skills Management](2.png)
+| Projects | Resume |
+|---|---|
+| ![Projects](5.png) | ![Resume](6.png) |
 
-### Project Management
+| Job Analysis | Interview Preparation |
+|---|---|
+| ![Job Analysis](7.png) | ![Interview Preparation](8.png) |
 
-![Project Management](3.png)
+## Security and Configuration Notes
 
-### Resume Management
+- Keep `.env` files, secret keys, database credentials and local databases out of source control.
+- Set `DEBUG=False`, configure `ALLOWED_HOSTS`, HTTPS/CSRF trusted origins, and a production-grade secret key before deploying.
+- Configure persistent storage for uploaded resumes when hosting outside your local machine. A temporary application filesystem may not retain uploads across redeployments.
+- The current settings file is configured for local development; production hosting requires separate deployment configuration.
 
-![Resume Management](4.png)
+## Current Project Scope
 
-### Job Analysis
+The repository contains a React single-page frontend, Django backend, and REST API for the modules listed above. The current local setup supports SQLite by default and MySQL when configured. Production deployment and hosting-specific configuration should be completed and verified separately before describing the application as live.
 
-![Job Analysis](5.png)
+## Future Improvements
 
-### Career Roadmap
+Potential areas for further development include:
 
-![Career Roadmap](6.png)
+- Expand automated tests across frontend and backend workflows.
+- Extend resume parsing and job-skill matching.
+- Add more detailed career-readiness visualizations.
+- Improve roadmap personalization.
+- Add production deployment configuration and persistent file storage.
 
-### Interview Preparation
+## Repository
 
-![Interview Preparation](7.png)
+**GitHub:** https://github.com/Priyu-code14/SkillForge
 
-### Interview Progress
+## Author
 
-![Interview Progress](8.png)
-
-## 🔄 How SkillForge Works
-
-1. User creates an account and selects a target role.
-2. User adds technical skills and proficiency levels.
-3. User adds and manages projects.
-4. User uploads a resume.
-5. Resume information can be used to identify skills and projects.
-6. User adds job descriptions for analysis.
-7. Job requirements are compared with the user's existing skills.
-8. SkillForge identifies preparation areas.
-9. User follows a career preparation roadmap.
-10. User practices role-specific, skill-based, and project-based interview questions.
-11. Interview confidence and progress are tracked.
-12. Career readiness information is displayed through the dashboard.
-
-## 💡 Technical Highlights
-
-This project demonstrates practical experience with:
-
-- Django MVT architecture
-- Django ORM
-- Model relationships
-- CRUD operations
-- User authentication
-- Django forms and validation
-- URL routing
-- Template inheritance
-- Database migrations
-- File upload handling
-- Resume data processing
-- Job requirement analysis
-- Skill matching
-- Interview preparation workflows
-- Progress tracking
-- Responsive web design
-- Bootstrap components
-- JavaScript interactions
-- Git version control
-- GitHub repository management
-
-## 📊 Main Modules
-
-### 👤 Accounts
-
-- User registration
-- User login and logout
-- User profile
-- Target role selection
-- Career dashboard
-
-### 🧠 Skills
-
-- Add skills
-- Track skill proficiency
-- View skills
-- Connect skills with target roles
-
-### 💻 Projects
-
-- Add projects
-- Edit projects
-- Delete projects
-- View project details
-- Track project completion
-
-### 📄 Resume
-
-- Upload resume
-- Manage uploaded resume
-- Extract resume-related information
-- Detect skills and projects from resume content
-
-### 💼 Job Analysis
-
-- Add job descriptions
-- Store job requirements
-- Analyze required skills
-- Compare job requirements with user skills
-- Identify preparation requirements
-
-### 🗺️ Roadmap
-
-- Create career preparation goals
-- Organize preparation steps
-- Track roadmap progress
-- Connect preparation with job requirements
-
-### 🎤 Interview Preparation
-
-- Role-specific questions
-- Skill-based questions
-- Project-based questions
-- Interview practice sessions
-- Confidence tracking
-- Interview progress tracking
-
-### 📈 Career Readiness
-
-- Track preparation progress
-- Combine career preparation information
-- Display readiness information through the dashboard
-
-## 📱 Responsive Design
-
-SkillForge includes responsive layouts for:
-
-- Desktop
-- Laptop
-- Tablet
-- Mobile devices
-
-The navigation system also includes a mobile menu for smaller screens.
-
-## 🔐 Security
-
-The project includes:
-
-- Django authentication
-- CSRF protection
-- Environment variable configuration
-- Password handling through Django authentication
-- `.env` protection through `.gitignore`
-
-## 📚 What I Learned
-
-Through SkillForge, I gained hands-on experience in developing a multi-module Django application and connecting different career preparation workflows into a single platform.
-
-Key learning areas include:
-
-- Building a complete Django project
-- Creating modular Django applications
-- Designing relational database models
-- Implementing CRUD functionality
-- Working with Django ORM
-- Managing migrations
-- Building authentication workflows
-- Handling file uploads
-- Processing resume information
-- Creating job analysis workflows
-- Building interview preparation features
-- Creating responsive user interfaces
-- Using Git and GitHub for version control
-
-## 🔮 Future Enhancements
-
-- Advanced resume parsing
-- More detailed job-skill matching
-- Personalized learning recommendations
-- Interactive career-readiness charts
-- Expanded interview question bank
-- Advanced roadmap personalization
-- REST API expansion
-- Automated testing
-- Production deployment
-- Cloud database integration
-- AI-assisted career recommendations
-
-## 📌 Project Status
-
-**Status: Completed Core Development**
-
-Current modules include:
-
-- Authentication
-- User Profile
-- Career Dashboard
-- Skill Management
-- Project Management
-- Resume Management
-- Job Analysis
-- Career Roadmap
-- Interview Preparation
-- Interview Progress
-- Career Readiness
-- Responsive UI
-
-## 🔗 Repository
-
-**GitHub:**  
-https://github.com/Priyu-code14/SkillForge
-
-## 👩‍💻 Author
-
-**Priyadharshini**
-
-Python Full Stack Developer
-
-GitHub:  
-https://github.com/Priyu-code14
+**Priyadharshini**  
+Python Full Stack Developer  
+GitHub: https://github.com/Priyu-code14

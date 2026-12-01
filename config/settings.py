@@ -57,6 +57,9 @@ INSTALLED_APPS = [
     "readiness",
     "roadmap",
     "api",
+
+    # REST API
+    "rest_framework",
 ]
 
 
@@ -89,7 +92,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -113,16 +116,26 @@ WSGI_APPLICATION = "config.wsgi.application"
 # DATABASE - LOCAL MYSQL (values come from .env)
 # ============================================================
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.environ.get("DB_NAME"),
-        "USER": os.environ.get("DB_USER"),
-        "PASSWORD": os.environ.get("DB_PASSWORD"),
-        "HOST": os.environ.get("DB_HOST", "localhost"),
-        "PORT": os.environ.get("DB_PORT", "3306"),
+if os.environ.get("DB_NAME"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ.get("DB_NAME"),
+            "USER": os.environ.get("DB_USER"),
+            "PASSWORD": os.environ.get("DB_PASSWORD"),
+            "HOST": os.environ.get("DB_HOST", "localhost"),
+            "PORT": os.environ.get("DB_PORT", "3306"),
+        }
     }
-}
+else:
+    # No .env database settings: fall back to SQLite so the project
+    # (and the React + REST API demo) runs out of the box.
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # ============================================================
@@ -173,7 +186,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 # AUTHENTICATION
 # ============================================================
 
-LOGIN_URL = "/accounts/login/"
+LOGIN_URL = "/app/login"
 
 
 # ============================================================
@@ -181,3 +194,31 @@ LOGIN_URL = "/accounts/login/"
 # ============================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# ============================================================
+# REST API + REACT FRONTEND
+# ============================================================
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+    ],
+}
+
+# The Vite dev server (npm run dev) runs on :5173 and proxies /api to Django.
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+# Production build of the React app (npm run build -> frontend/dist),
+# served by Django under /static/app/ and mounted at /app/.
+REACT_DIST = BASE_DIR / "frontend" / "dist"
+STATICFILES_DIRS = [("app", REACT_DIST)] if REACT_DIST.exists() else []
