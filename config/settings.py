@@ -6,6 +6,7 @@ from pathlib import Path
 import os
 
 from dotenv import load_dotenv
+import dj_database_url
 
 
 # ============================================================
@@ -69,6 +70,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -113,10 +115,20 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 # ============================================================
-# DATABASE - LOCAL MYSQL (values come from .env)
+# DATABASE - RENDER POSTGRESQL / LOCAL MYSQL
 # ============================================================
 
-if os.environ.get("DB_NAME"):
+if os.environ.get("DATABASE_URL"):
+    # Production database on Render
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
+    }
+
+elif os.environ.get("DB_NAME"):
+    # Local MySQL database
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -127,9 +139,9 @@ if os.environ.get("DB_NAME"):
             "PORT": os.environ.get("DB_PORT", "3306"),
         }
     }
+
 else:
-    # No .env database settings: fall back to SQLite so the project
-    # (and the React + REST API demo) runs out of the box.
+    # SQLite fallback
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
@@ -175,7 +187,8 @@ USE_TZ = True
 # STATIC AND MEDIA FILES
 # ============================================================
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 
